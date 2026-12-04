@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PyC Studio</string>
+
+    <!-- Navigation -->
+    <string name="nav_editor">Editor</string>
+    <string name="nav_terminal">Terminal</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_themes">Themes</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Themes and assets -->
+    <string name="theme_fallback_name">Theme %02d</string>
+    <string name="interface_preview_label">Interface Preview</string>
+    <string name="unknown_series">Unknown series</string>
+
+    <!-- Home / Step 1 Diagnostics -->
+    <string name="step1_header_title">PyC Studio</string>
+    <string name="step1_header_subtitle">Offline Python &amp; C Workspace</string>
+    <string name="step1_status_ready">Project foundation ready</string>
+    <string name="step1_splash_count_label">Splash images</string>
+    <string name="step1_theme_count_label">Available themes</string>
+    <string name="step1_characters_count_label">Distinct characters</string>
+    <string name="step1_preview_status_present">img_60.webp detected (splash only)</string>
+    <string name="step1_preview_status_absent">img_60.webp absent (ready for future addition)</string>
+    <string name="step1_manifest_section_title">manifest.csv Catalog</string>
+    <string name="step1_search_hint">Search a character or series…</string>
+    <string name="step1_empty_search">No matching character found.</string>
+    <string name="step1_loading_assets">Loading local assets…</string>
+    <string name="step1_error_loading">Unable to read assets/splash/</string>
+    <string name="step1_retry">Retry</string>
+    <string name="step1_badge_splash_only">Splash only</string>
+    <string name="step1_badge_theme">Theme</string>
+
+    <!-- Settings and Language -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language_title">Interface Language</string>
+    <string name="settings_language_subtitle">French by default, instant offline switch</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">English</string>
+    <string name="settings_offline_badge">100% Offline • Zero network permissions</string>
+
+    <!-- Upcoming modules -->
+    <string name="module_editor_placeholder">Python &amp; C Editor (Step 4)</string>
+    <string name="module_terminal_placeholder">Offline Runner &amp; Terminal (Steps 5–6)</string>
+    <string name="module_notes_placeholder">Markdown Notes &amp; Cheat Sheets (Step 7)</string>
+    <string name="module_themes_placeholder">Palette Theme Engine (Step 3)</string>
+
+    <!-- Accessibility -->
+    <string name="cd_app_logo">PyC Studio logo</string>
+    <string name="cd_language_icon">Language icon</string>
+    <string name="cd_search_icon">Search</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_offline_shield">Offline mode active</string>
+    <string name="cd_character_badge">Character badge</string>
+    <string name="cd_splash_animation">Animated launch screen, tap to skip</string>
+    <string name="cd_splash_hero">Selected artwork</string>
+
+    <!-- Generated Themes & Mini Preview -->
+    <string name="themes_screen_title">Character Themes</string>
+    <string name="themes_screen_subtitle">Dark palette generated automatically from each artwork</string>
+    <string name="themes_active_badge">Active</string>
+    <string name="themes_apply_button">Apply</string>
+    <string name="themes_applied_button">Applied</string>
+    <string name="themes_cancel_button">Close</string>
+    <string name="themes_generating_palette">Generating palette…</string>
+    <string name="themes_preview_title">Theme Mini Preview</string>
+    <string name="themes_preview_palette_label">Theme Palette</string>
+    <string name="themes_preview_code_label">Syntax Highlighting</string>
+    <string name="themes_lang_python">Python</string>
+    <string name="themes_lang_c">C</string>
+    <string name="themes_random_button">Random</string>
+    <string name="themes_active_label">Theme: %1$s</string>
+    <string name="cd_active_character_avatar">Active character avatar: %1$s</string>
+    <string name="cd_theme_thumbnail">Artwork of %1$s</string>
+    <string name="cd_palette_swatch">Color %1$s</string>
+
+    <!-- Editor, Snippets & Local Files -->
+    <string name="editor_files_button">Files</string>
+    <string name="editor_snippets_button">Snippets</string>
+    <string name="editor_run_button">Run</string>
+    <string name="editor_status_saving">Saving…</string>
+    <string name="editor_status_saved">Saved</string>
+    <string name="editor_no_file_selected">Select or create a Python or C file</string>
+    <string name="editor_new_file">New file</string>
+    <string name="editor_new_folder">New folder</string>
+    <string name="editor_file_name_hint">File name (e.g. algo.py or main.c)</string>
+    <string name="editor_folder_name_hint">Folder name (e.g. Algorithms Lab)</string>
+    <string name="editor_language_label">Language</string>
+    <string name="editor_folder_label">Folder</string>
+    <string name="editor_root_folder">Root</string>
+    <string name="editor_create_button">Create</string>
+    <string name="editor_cancel_button">Cancel</string>
+    <string name="editor_delete_to_trash">Move to trash</string>
+    <string name="editor_tab_key">tab</string>
+    <string name="editor_snippets_title">Ready-to-use Snippets</string>
+    <string name="editor_explorer_title">Projects &amp; Files</string>
+    <string name="editor_empty_folder">No files in this folder</string>
+    <string name="editor_line_col_indicator">Ln %1$d : Col %2$d</string>
+    <string name="editor_code_placeholder">Write your Python or C code here…</string>
+
+    <!-- Snippets labels -->
+    <string name="snippet_py_main_title">Basic Python script</string>
+    <string name="snippet_py_for_title">for loop (range)</string>
+    <string name="snippet_py_while_title">while loop</string>
+    <string name="snippet_py_def_title">Function def</string>
+    <string name="snippet_py_listcomp_title">List comprehension</string>
+    <string name="snippet_py_try_title">try / except block</string>
+    <string name="snippet_c_main_title">Complete C program</string>
+    <string name="snippet_c_for_title">for loop (C)</string>
+    <string name="snippet_c_scanf_title">scanf / printf input</string>
+    <string name="snippet_c_func_title">C function</string>
+    <string name="snippet_c_struct_title">struct definition</string>
+    <string name="snippet_c_array_title">Dynamic array malloc</string>
+
+    <!-- Editor accessibility -->
+    <string name="cd_open_files">Open files list</string>
+    <string name="cd_open_snippets">Insert snippet</string>
+    <string name="cd_run_code">Run code</string>
+    <string name="cd_folder_icon">Folder</string>
+    <string name="cd_file_icon">Code file</string>
+    <string name="cd_move_to_trash">Move to trash</string>
+
+    <!-- Terminal & Offline Python Execution -->
+    <string name="terminal_run_button">Run</string>
+    <string name="terminal_stop_button">Stop</string>
+    <string name="terminal_clear_button">Clear</string>
+    <string name="terminal_send_button">Send</string>
+    <string name="terminal_eof_button">EOF</string>
+    <string name="terminal_stdin_hint">Standard input (stdin)…</string>
+    <string name="terminal_waiting_input">Waiting for input()… type a line below</string>
+    <string name="terminal_status_idle">Ready</string>
+    <string name="terminal_status_running">Running…</string>
+    <string name="terminal_status_waiting_input">Input needed</string>
+    <string name="terminal_status_success">Done</string>
+    <string name="terminal_status_stopped">Stopped</string>
+    <string name="terminal_status_timeout">Timed out</string>
+    <string name="terminal_status_memory">Memory limit hit</string>
+    <string name="terminal_status_error">Error</string>
+    <string name="terminal_duration_ms">%1$d ms</string>
+    <string name="terminal_duration_sec">%1$.2f s</string>
+    <string name="terminal_memory_kb">%1$d KB</string>
+    <string name="terminal_memory_mb">%1$.1f MB</string>
+    <string name="terminal_empty_hint">Tap Run in the editor or here to execute the active file.</string>
+    <string name="terminal_no_code_selected">No active file selected in the editor.</string>
+    <string name="terminal_c_pending_notice">The offline C compiler (TinyCC) will be enabled in Step 6. You can run Python (.py) scripts offline now!</string>
+    <string name="terminal_started_banner">▶ Running %1$s (max %2$ds • %3$d MB)</string>
+    <string name="terminal_finished_success">✓ Finished cleanly in %1$s</string>
+    <string name="terminal_finished_stopped">■ Execution stopped by user</string>
+    <string name="terminal_finished_timeout">⏱ Execution timed out after %1$ds</string>
+    <string name="terminal_finished_memory">⚠ Memory limit exceeded (%1$d MB)</string>
+    <string name="terminal_finished_error">✕ %1$s error</string>
+    <string name="terminal_finished_error_line">✕ %1$s error (line %2$d)</string>
+    <string name="terminal_truncated_notice">… Older output trimmed to protect device RAM (2 GB target).</string>
+    <string name="terminal_limits_badge">%1$ds • %2$d MB</string>
+
+    <!-- Execution settings -->
+    <string name="settings_runner_title">Execution Limits</string>
+    <string name="settings_runner_subtitle">Protects battery and RAM against infinite loops</string>
+    <string name="settings_timeout_label">Maximum timeout</string>
+    <string name="settings_timeout_value">%1$d s</string>
+    <string name="settings_memory_label">Maximum Python memory</string>
+    <string name="settings_memory_value">%1$d MB</string>
+    <string name="settings_stdlib_note">Offline Python 3.11 (standard library included)</string>
+
+    <!-- Terminal accessibility -->
+    <string name="cd_terminal_run">Run program</string>
+    <string name="cd_terminal_stop">Stop execution</string>
+    <string name="cd_terminal_clear">Clear console</string>
+    <string name="cd_terminal_send">Send standard input</string>
+    <string name="cd_runner_limits">Execution limits settings</string>
+
+    <!-- Simplified Error Explanations (Python & C) -->
+    <string name="error_help_badge">Beginner Guide</string>
+    <string name="error_help_tip_prefix">Tip: </string>
+    <string name="error_help_line_badge">Line %1$d</string>
+
+    <string name="err_timeout_title">Program took too long</string>
+    <string name="err_timeout_body">Execution exceeded the configured timeout, usually caused by an infinite loop (while or for that never ends).</string>
+    <string name="err_timeout_tip">Check your loop exit condition and verify that your loop variable updates on every step.</string>
+
+    <string name="err_memory_title">Memory limit exceeded</string>
+    <string name="err_memory_body">The program requested more RAM than allowed (to keep the phone responsive).</string>
+    <string name="err_memory_tip">Reduce list or array sizes, or make sure a loop does not keep allocating endlessly.</string>
+
+    <string name="err_py_syntax_title">Python Syntax Error</string>
+    <string name="err_py_syntax_body">Python could not parse this line: a colon « : », closing parenthesis, or quote is often missing.</string>
+    <string name="err_py_syntax_tip">Also check the line right above—an unclosed bracket there often triggers an error on the next line.</string>
+
+    <string name="err_py_indent_title">Indentation Problem</string>
+    <string name="err_py_indent_body">In Python, blocks after if, for, while, or def must line up with consistent spaces (4 spaces).</string>
+    <string name="err_py_indent_tip">Use the « tab » key in the bottom symbol bar to keep spacing consistent.</string>
+
+    <string name="err_py_name_title">Unknown Name (NameError)</string>
+    <string name="err_py_name_body">You used a variable or function before defining it, or there is a spelling/case typo.</string>
+    <string name="err_py_name_tip">Check exact spelling and make sure the variable is assigned before being read.</string>
+
+    <string name="err_py_type_title">Incompatible Types (TypeError)</string>
+    <string name="err_py_type_body">This operation mixes two incompatible types (for instance adding text str and an integer int).</string>
+    <string name="err_py_type_tip">Convert explicitly using int(), float(), or str(), or check the argument count in your call.</string>
+
+    <string name="err_py_value_title">Invalid Value (ValueError)</string>
+    <string name="err_py_value_body">The type matches, but the value cannot be converted (for example int("abc") on non-numeric text).</string>
+    <string name="err_py_value_tip">Verify user input or guard the conversion with try / except ValueError.</string>
+
+    <string name="err_py_divzero_title">Division by Zero</string>
+    <string name="err_py_divzero_body">Dividing or taking a modulo (%) by 0 is mathematically undefined.</string>
+    <string name="err_py_divzero_tip">Add an « if divisor != 0: » check before dividing.</string>
+
+    <string name="err_py_index_title">Index or Key Out of Range</string>
+    <string name="err_py_index_body">You tried to access an item that does not exist (index &gt;= len(list) or missing dictionary key).</string>
+    <string name="err_py_index_tip">Remember that indices start at 0 and end at len(list) - 1.</string>
+
+    <string name="err_py_attr_title">Missing Attribute or Method</string>
+    <string name="err_py_attr_body">The object has no such method or property (often happens when a variable is None).</string>
+    <string name="err_py_attr_tip">Check the variable type and ensure your helper function returns a value.</string>
+
+    <string name="err_py_recursion_title">Infinite Recursion</string>
+    <string name="err_py_recursion_body">The function kept calling itself without reaching a base case.</string>
+    <string name="err_py_recursion_tip">Add a stopping « if » base case at the top of your recursive function.</string>
+
+    <string name="err_py_import_title">External Module Unavailable</string>
+    <string name="err_py_import_body">Only the Python standard library (math, random, json, collections, itertools…) is bundled offline.</string>
+    <string name="err_py_import_tip">Check the module spelling or use a built-in standard library module.</string>
+
+    <string name="err_c_syntax_title">C Syntax Error</string>
+    <string name="err_c_syntax_body">The C code is invalid here: check for a missing semicolon « ; », parenthesis, or closing brace « } ».</string>
+    <string name="err_c_syntax_tip">Every C statement must end with « ; » and every « { » needs a matching « } ».</string>
+
+    <string name="err_c_undefined_title">Undeclared Identifier or Function</string>
+    <string name="err_c_undefined_body">In C, every variable, struct field, or function must be declared before it is used.</string>
+    <string name="err_c_undefined_tip">Declare your variable (e.g. int x = 0;) or place your function above main().</string>
+
+    <string name="err_c_nullptr_title">NULL Pointer Dereferenced</string>
+    <string name="err_c_nullptr_body">The program attempted to read or write through a NULL pointer (address 0).</string>
+    <string name="err_c_nullptr_tip">Check « if (ptr != NULL) » before accessing *ptr or ptr-&gt;field.</string>
+
+    <string name="err_c_divzero_title">Division by Zero in C</string>
+    <string name="err_c_divzero_body">A division (/) or modulo (%) by zero occurred at runtime.</string>
+    <string name="err_c_divzero_tip">Ensure the divisor is non-zero before performing the division.</string>
+
+    <string name="err_c_memory_title">Invalid Memory Access or free()</string>
+    <string name="err_c_memory_body">Out-of-bounds array access, use-after-free, or double free() was caught by the memory sandbox.</string>
+    <string name="err_c_memory_tip">Keep array indices between 0 and size - 1 and only call free() once per malloc().</string>
+
+    <string name="err_c_type_title">C Type Mismatch</string>
+    <string name="err_c_type_body">An expression or function call (such as scanf missing &amp;) received an incompatible type.</string>
+    <string name="err_c_type_tip">In scanf("%d", &amp;n), remember the « &amp; » address-of operator before scalar variables.</string>
+
+    <string name="err_c_stack_title">Stack Overflow (Recursion)</string>
+    <string name="err_c_stack_body">A function called itself recursively too many times and exhausted the call stack.</string>
+    <string name="err_c_stack_tip">Verify the base-case stopping condition of your recursive function.</string>
+
+    <string name="err_c_missing_main_title">Missing main() Function</string>
+    <string name="err_c_missing_main_body">Every runnable C program requires an entry point named « int main(void) » or « int main() ».</string>
+    <string name="err_c_missing_main_tip">Add « int main(void) { ... return 0; } » or insert the starter C snippet.</string>
+
+    <string name="err_c_header_title">Unsupported Offline C Header</string>
+    <string name="err_c_header_body">Only standard C headers (stdio.h, stdlib.h, string.h, math.h, ctype.h, stdbool.h, limits.h) are included offline.</string>
+    <string name="err_c_header_tip">Use standard C library functions only.</string>
+
+    <string name="err_c_exit_title">Non-zero Exit Code</string>
+    <string name="err_c_exit_body">The program finished by returning a non-zero value, which conventionally indicates an error in C.</string>
+    <string name="err_c_exit_tip">Return « return 0; » at the end of main() when execution succeeds.</string>
+
+    <string name="err_generic_title">Runtime Error (%1$s)</string>
+    <string name="err_generic_body">An error occurred while running the program. Inspect the red message in the console above.</string>
+    <string name="err_generic_tip">Check the reported line and test step by step with print() or printf().</string>
+
+    <!-- Markdown Notes & Cheat Sheets -->
+    <string name="notes_tab_my_notes">My Notes</string>
+    <string name="notes_tab_cheat_sheets">Cheat Sheets</string>
+    <string name="notes_search_hint">Search title, content, #tag, or file…</string>
+    <string name="notes_all_tags">All</string>
+    <string name="notes_new_button">New note</string>
+    <string name="notes_empty_list">No matching notes found.</string>
+    <string name="notes_select_hint">Select a note or create a new study sheet.</string>
+    <string name="notes_title_hint">Note title…</string>
+    <string name="notes_tags_hint">Comma-separated tags (e.g. python, algorithms)</string>
+    <string name="notes_markdown_hint">Write in Markdown (# heading, **bold**, ```python or ```c)…</string>
+    <string name="notes_mode_preview">Preview</string>
+    <string name="notes_mode_edit">Edit</string>
+    <string name="notes_link_file_label">Linked file</string>
+    <string name="notes_no_linked_file">No linked file</string>
+    <string name="notes_open_linked_file">Open in editor</string>
+    <string name="notes_run_code_block">Run</string>
+    <string name="notes_back_to_list">Back to notes</string>
+    <string name="notes_default_new_title">New study note</string>
+    <string name="notes_cheatsheet_all">All</string>
+    <string name="notes_cheatsheet_run">Try it</string>
+
+    <!-- Python & C Cheat Sheets -->
+    <string name="cs_py_vars_title">Variables, types &amp; f-strings</string>
+    <string name="cs_py_vars_summary">Python is dynamically typed: int, float, str, bool. Use f"..." for clean string formatting.</string>
+    <string name="cs_py_loops_title">for loops, range &amp; lists</string>
+    <string name="cs_py_loops_summary">range(start, stop) excludes stop; sum(), len(), min(), max() work directly on lists.</string>
+    <string name="cs_py_funcs_title">Functions &amp; recursion</string>
+    <string name="cs_py_funcs_summary">Define with def name(params): and always include a stopping base case for recursion.</string>
+    <string name="cs_py_dicts_title">Dictionaries &amp; key/value pairs</string>
+    <string name="cs_py_dicts_summary">O(1) key lookup; iterate cleanly over keys and values with .items().</string>
+    <string name="cs_c_io_title">C types, printf &amp; format specifiers</string>
+    <string name="cs_c_io_summary" formatted="false">%d for int, %f / %lf for double, %c for char, %s for char* strings.</string>
+    <string name="cs_c_loops_title">for / while loops in C</string>
+    <string name="cs_c_loops_summary">Use braces { } for multi-statement blocks and remember the trailing semicolon « ; ».</string>
+    <string name="cs_c_pointers_title">Pointers (&amp; address and * value)</string>
+    <string name="cs_c_pointers_summary">&amp;var gets the memory address; *ptr reads or modifies the variable inside functions.</string>
+    <string name="cs_c_malloc_title">Dynamic memory malloc &amp; free</string>
+    <string name="cs_c_malloc_summary">Allocate n items with malloc(n * sizeof(type)) and always release with free(ptr).</string>
+
+    <!-- Notes accessibility -->
+    <string name="cd_link_file">Link a code file</string>
+    <string name="cd_note_delete">Move note to trash</string>
+
+    <!-- Folders, Export, Trash & Polish -->
+    <string name="folder_rename_action">Rename folder</string>
+    <string name="folder_trash_action">Move folder to trash</string>
+    <string name="folder_rename_hint">New folder name…</string>
+    <string name="folder_save_button">Save</string>
+
+    <string name="export_share_button">Export</string>
+    <string name="export_code_chooser">Share source file</string>
+    <string name="export_markdown_action">Export as Markdown (.md)</string>
+    <string name="export_pdf_action">Export as PDF (.pdf)</string>
+    <string name="export_note_chooser">Share note</string>
+    <string name="export_error_toast">Unable to share this file right now.</string>
+    <string name="export_pdf_tags_label">Tags: %1$s</string>
+    <string name="export_pdf_linked_label">Linked file: %1$s</string>
+
+    <string name="trash_title">Trash &amp; Restore</string>
+    <string name="trash_open_button">Open trash</string>
+    <string name="trash_empty_action">Empty trash</string>
+    <string name="trash_empty_confirm_title">Permanently empty trash?</string>
+    <string name="trash_empty_confirm_body">Deleted items cannot be recovered afterwards.</string>
+    <string name="trash_confirm_button">Delete all</string>
+    <string name="trash_restore_button">Restore</string>
+    <string name="trash_delete_forever_button">Delete</string>
+    <string name="trash_empty_state">Trash is empty.</string>
+    <string name="trash_section_folders">Folders</string>
+    <string name="trash_section_files">Code files</string>
+    <string name="trash_section_notes">Markdown notes</string>
+    <string name="trash_summary_empty">No items in trash</string>
+    <string name="trash_summary_count">%1$d recoverable item(s)</string>
+
+    <string name="settings_trash_title">Trash &amp; Restore</string>
+    <string name="settings_export_title">Local Export</string>
+    <string name="settings_export_subtitle">Share scripts (.py, .c) and notes (Markdown or PDF) through the Android share sheet with zero storage permissions.</string>
+    <string name="settings_version_footer">PyC Studio v%1$s • 100%% offline • 0 network permissions</string>
+
+    <string name="cd_export_code">Export code file</string>
+    <string name="cd_export_note">Export note</string>
+    <string name="cd_open_trash">Open trash</string>
+</resources>

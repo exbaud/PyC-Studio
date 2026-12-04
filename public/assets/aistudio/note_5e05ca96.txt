@@ -1,0 +1,3 @@
+Note de fin
+Nombre de personnages différents : 23
+Poids total des 59 images WebP : 8602.39 Ko (8.809 Mo).

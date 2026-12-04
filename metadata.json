@@ -1,0 +1,6 @@
+{
+  "name": "PyC Studio",
+  "description": "Application Android hors ligne pour coder en Python et en C, prendre des notes et réviser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
