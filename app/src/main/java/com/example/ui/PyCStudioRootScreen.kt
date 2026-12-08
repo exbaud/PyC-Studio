@@ -47,6 +47,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.example.R
 import com.example.editor.CodeEditorScreen
 import com.example.editor.CodeSnippet
+import com.example.editor.EditorShortcut
 import com.example.editor.EditorUiState
 import com.example.i18n.AppLanguage
 import com.example.notes.NotesScreen
@@ -90,12 +91,18 @@ fun PyCStudioRootScreen(
   onApplyThemePreview: () -> Unit,
   onDismissThemePreview: () -> Unit,
   onEditorCodeChange: (TextFieldValue) -> Unit,
-  onEditorSymbolClick: (String) -> Unit,
+  onEditorShortcutClick: (EditorShortcut) -> Unit,
   onEditorSuggestionClick: (String) -> Unit,
   onOpenExplorer: () -> Unit,
   onCloseExplorer: () -> Unit,
   onOpenSnippets: () -> Unit,
   onCloseSnippets: () -> Unit,
+  onOpenShortcutsDialog: () -> Unit,
+  onCloseShortcutsDialog: () -> Unit,
+  onAddCustomShortcut: (String, String) -> Unit,
+  onRemoveShortcut: (String) -> Unit,
+  onMoveShortcut: (String, Int) -> Unit,
+  onResetShortcuts: () -> Unit,
   onSelectFile: (CodeFileEntity) -> Unit,
   onCreateFile: (Long?, String, CodeLanguage) -> Unit,
   onCreateFolder: (String) -> Unit,
@@ -309,12 +316,18 @@ fun PyCStudioRootScreen(
             CodeEditorScreen(
               uiState = editorUiState,
               onCodeChange = onEditorCodeChange,
-              onSymbolClick = onEditorSymbolClick,
+              onShortcutClick = onEditorShortcutClick,
               onSuggestionClick = onEditorSuggestionClick,
               onOpenExplorer = onOpenExplorer,
               onCloseExplorer = onCloseExplorer,
               onOpenSnippets = onOpenSnippets,
               onCloseSnippets = onCloseSnippets,
+              onOpenShortcutsDialog = onOpenShortcutsDialog,
+              onCloseShortcutsDialog = onCloseShortcutsDialog,
+              onAddCustomShortcut = onAddCustomShortcut,
+              onRemoveShortcut = onRemoveShortcut,
+              onMoveShortcut = onMoveShortcut,
+              onResetShortcuts = onResetShortcuts,
               onSelectFile = onSelectFile,
               onCreateFile = onCreateFile,
               onCreateFolder = onCreateFolder,

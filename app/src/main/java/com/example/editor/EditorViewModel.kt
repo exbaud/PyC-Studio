@@ -26,15 +26,18 @@ data class EditorUiState(
   val cursorLine: Int = 1,
   val cursorColumn: Int = 1,
   val suggestions: List<String> = emptyList(),
+  val shortcuts: List<EditorShortcut> = EditorShortcutsRepository.DEFAULT_SHORTCUTS,
   val isSaving: Boolean = false,
   val isDirty: Boolean = false,
   val isLoading: Boolean = true,
   val showExplorerDialog: Boolean = false,
   val showSnippetsDialog: Boolean = false,
+  val showShortcutsDialog: Boolean = false,
 )
 
 class EditorViewModel(
   private val workspaceRepository: WorkspaceRepository,
+  private val shortcutsRepository: EditorShortcutsRepository? = null,
 ) : ViewModel() {
   private val _uiState = MutableStateFlow(EditorUiState())
   val uiState: StateFlow<EditorUiState> = _uiState.asStateFlow()
@@ -42,6 +45,14 @@ class EditorViewModel(
   private var autoSaveJob: Job? = null
 
   init {
+    shortcutsRepository?.let { repo ->
+      viewModelScope.launch {
+        repo.shortcuts.collect { items ->
+          _uiState.update { it.copy(shortcuts = items) }
+        }
+      }
+    }
+
     viewModelScope.launch {
       workspaceRepository.ensureStarterWorkspace()
       combine(
@@ -254,6 +265,42 @@ class EditorViewModel(
     _uiState.update { it.copy(showSnippetsDialog = visible) }
   }
 
+  fun setShortcutsDialogVisible(visible: Boolean) {
+    _uiState.update { it.copy(showShortcutsDialog = visible) }
+  }
+
+  fun onShortcutClick(shortcut: EditorShortcut) {
+    onSymbolClick(shortcut.insertText)
+  }
+
+  fun addCustomShortcut(label: String, insertText: String) {
+    val repo = shortcutsRepository ?: return
+    viewModelScope.launch {
+      repo.addShortcut(label = label, insertText = insertText)
+    }
+  }
+
+  fun removeShortcut(id: String) {
+    val repo = shortcutsRepository ?: return
+    viewModelScope.launch {
+      repo.removeShortcut(id)
+    }
+  }
+
+  fun moveShortcut(id: String, delta: Int) {
+    val repo = shortcutsRepository ?: return
+    viewModelScope.launch {
+      repo.moveShortcut(id, delta)
+    }
+  }
+
+  fun resetShortcuts() {
+    val repo = shortcutsRepository ?: return
+    viewModelScope.launch {
+      repo.resetToDefaults()
+    }
+  }
+
   fun prepareForRun(onReady: (CodeFileEntity, String) -> Unit) {
     val file = _uiState.value.activeFile ?: return
     val code = _uiState.value.textFieldValue.text
@@ -279,10 +326,11 @@ class EditorViewModel(
 
   class Factory(
     private val workspaceRepository: WorkspaceRepository,
+    private val shortcutsRepository: EditorShortcutsRepository? = null,
   ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-      return EditorViewModel(workspaceRepository) as T
+      return EditorViewModel(workspaceRepository, shortcutsRepository) as T
     }
   }
 }

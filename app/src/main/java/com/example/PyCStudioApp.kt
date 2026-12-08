@@ -1,6 +1,7 @@
 package com.example
 
 import android.app.Application
+import com.example.editor.EditorShortcutsRepository
 import com.example.export.ExportManager
 import com.example.i18n.LanguageRepository
 import com.example.runner.ChaquopyPythonRunner
@@ -34,6 +35,8 @@ class AppContainer(application: Application) {
       appContext = application,
       workspaceDao = database.workspaceDao(),
     )
+  val editorShortcutsRepository: EditorShortcutsRepository =
+    EditorShortcutsRepository(application)
   val notesRepository: NotesRepository =
     NotesRepository(
       noteDao = database.noteDao(),

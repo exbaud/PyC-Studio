@@ -349,4 +349,19 @@
     <string name="cd_export_code">Exporter le fichier de code</string>
     <string name="cd_export_note">Exporter la note</string>
     <string name="cd_open_trash">Ouvrir la corbeille</string>
+
+    <!-- Raccourcis personnalisés de l'éditeur -->
+    <string name="shortcuts_dialog_title">Raccourcis de l\'éditeur</string>
+    <string name="shortcuts_manual_section">Ajouter un raccourci manuellement</string>
+    <string name="shortcuts_insert_hint">Texte ou symbole à insérer (ex : :, =, -&gt;, print())</string>
+    <string name="shortcuts_label_hint">Libellé court (optionnel)</string>
+    <string name="shortcuts_add_button">Ajouter</string>
+    <string name="shortcuts_presets_section">Ajouts rapides</string>
+    <string name="shortcuts_active_section">Raccourcis actifs (%1$d)</string>
+    <string name="shortcuts_reset_button">Réinitialiser</string>
+    <string name="shortcuts_close_button">Fermer</string>
+    <string name="cd_manage_shortcuts">Personnaliser les raccourcis de la barre</string>
+    <string name="cd_shortcut_move_left">Déplacer avant</string>
+    <string name="cd_shortcut_move_right">Déplacer après</string>
+    <string name="cd_shortcut_remove">Supprimer ce raccourci</string>
 </resources>

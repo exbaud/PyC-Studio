@@ -7,6 +7,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.editor.CodeEditorSmartBehavior
 import com.example.editor.CodeSyntaxHighlighter
+import com.example.editor.EditorShortcutsRepository
 import com.example.editor.SnippetsCatalog
 import com.example.storage.AppDatabase
 import com.example.storage.CodeLanguage
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -151,5 +153,58 @@ class WorkspaceAndEditorTest {
     // Snippets exist for both languages
     assertTrue(SnippetsCatalog.forLanguage(CodeLanguage.PYTHON).isNotEmpty())
     assertTrue(SnippetsCatalog.forLanguage(CodeLanguage.C).isNotEmpty())
+  }
+
+  @Test
+  fun customShortcutsRepositoryAddsReordersRemovesAndResets() = runBlocking {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val shortcutsRepo = EditorShortcutsRepository(context)
+    shortcutsRepo.resetToDefaults()
+
+    val initial = shortcutsRepo.shortcuts.first()
+    assertEquals(EditorShortcutsRepository.DEFAULT_SHORTCUTS, initial)
+
+    assertFalse(shortcutsRepo.addShortcut("", ""))
+    assertFalse(shortcutsRepo.addShortcut("dup", ";"))
+    assertTrue(shortcutsRepo.addShortcut("arrow", "->"))
+    assertTrue(shortcutsRepo.addShortcut("", "print()"))
+
+    val afterAdd = shortcutsRepo.shortcuts.first()
+    val arrow = afterAdd.first { it.insertText == "->" }
+    val printShortcut = afterAdd.first { it.insertText == "print()" }
+    assertEquals("arrow", arrow.label)
+    assertEquals("print()", printShortcut.label)
+    assertTrue(arrow.isCustom)
+
+    val printIndexBefore = afterAdd.indexOfFirst { it.id == printShortcut.id }
+    shortcutsRepo.moveShortcut(printShortcut.id, -1)
+    val afterMove = shortcutsRepo.shortcuts.first()
+    assertEquals(printIndexBefore - 1, afterMove.indexOfFirst { it.id == printShortcut.id })
+
+    shortcutsRepo.removeShortcut(arrow.id)
+    val afterRemove = shortcutsRepo.shortcuts.first()
+    assertFalse(afterRemove.any { it.id == arrow.id })
+
+    shortcutsRepo.resetToDefaults()
+    assertEquals(EditorShortcutsRepository.DEFAULT_SHORTCUTS, shortcutsRepo.shortcuts.first())
+  }
+
+  @Test
+  fun smartBehaviorInsertsCustomShortcutsAndPlacesCursorInsideParentheses() {
+    val arrowInserted = CodeEditorSmartBehavior.insertSymbol(TextFieldValue("ptr", TextRange(3)), "->")
+    assertEquals("ptr->", arrowInserted.text)
+    assertEquals(TextRange(5), arrowInserted.selection)
+
+    val printEmpty = CodeEditorSmartBehavior.insertSymbol(TextFieldValue("", TextRange(0)), "print()")
+    assertEquals("print()", printEmpty.text)
+    assertEquals(TextRange(6), printEmpty.selection)
+
+    val printWrapped =
+      CodeEditorSmartBehavior.insertSymbol(
+        TextFieldValue("total", TextRange(0, 5)),
+        "print()",
+      )
+    assertEquals("print(total)", printWrapped.text)
+    assertEquals(TextRange(12), printWrapped.selection)
   }
 }

@@ -7,6 +7,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -28,6 +31,9 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.RestoreFromTrash
@@ -708,6 +714,294 @@ fun SnippetsDialog(
                 )
               }
             }
+          }
+        }
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ShortcutsManagerDialog(
+  shortcuts: List<EditorShortcut>,
+  onAddShortcut: (label: String, insertText: String) -> Unit,
+  onRemoveShortcut: (String) -> Unit,
+  onMoveShortcut: (String, Int) -> Unit,
+  onResetDefaults: () -> Unit,
+  onDismiss: () -> Unit,
+) {
+  val theme = LocalAppTheme.current
+  var insertDraft by remember { mutableStateOf("") }
+  var labelDraft by remember { mutableStateOf("") }
+
+  val availablePresets =
+    remember(shortcuts) {
+      val existingTexts = shortcuts.map { it.insertText }.toSet()
+      EditorShortcutsRepository.EXTRA_PRESETS.filter { (_, insertText) -> insertText !in existingTexts }
+    }
+
+  Dialog(
+    onDismissRequest = onDismiss,
+    properties = DialogProperties(usePlatformDefaultWidth = false),
+  ) {
+    Surface(
+      shape = RoundedCornerShape(22.dp),
+      color = theme.surface,
+      border = BorderStroke(1.dp, theme.surfaceVariant),
+      modifier = Modifier.fillMaxWidth().padding(16.dp).widthIn(max = 540.dp).heightIn(max = 660.dp),
+    ) {
+      Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+          Text(
+            text = stringResource(R.string.shortcuts_dialog_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = theme.text,
+            modifier = Modifier.weight(1f),
+          )
+          IconButton(
+            onClick = onDismiss,
+            modifier = Modifier.size(48.dp).testTag("shortcuts_close_button"),
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.Close,
+              contentDescription = stringResource(R.string.shortcuts_close_button),
+              tint = theme.textMuted,
+            )
+          }
+        }
+
+        Surface(
+          shape = RoundedCornerShape(14.dp),
+          color = theme.surfaceVariant.copy(alpha = 0.7f),
+          modifier = Modifier.fillMaxWidth(),
+        ) {
+          Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+              text = stringResource(R.string.shortcuts_manual_section),
+              style = MaterialTheme.typography.labelLarge,
+              fontWeight = FontWeight.SemiBold,
+              color = theme.primary,
+            )
+            OutlinedTextField(
+              value = insertDraft,
+              onValueChange = { insertDraft = it },
+              singleLine = true,
+              placeholder = { Text(stringResource(R.string.shortcuts_insert_hint), color = theme.textMuted) },
+              colors =
+                OutlinedTextFieldDefaults.colors(
+                  focusedBorderColor = theme.primary,
+                  unfocusedBorderColor = theme.textMuted.copy(alpha = 0.4f),
+                  focusedTextColor = theme.text,
+                  unfocusedTextColor = theme.text,
+                  cursorColor = theme.primary,
+                ),
+              modifier = Modifier.fillMaxWidth().testTag("shortcut_insert_input"),
+            )
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              OutlinedTextField(
+                value = labelDraft,
+                onValueChange = { labelDraft = it },
+                singleLine = true,
+                placeholder = { Text(stringResource(R.string.shortcuts_label_hint), color = theme.textMuted) },
+                colors =
+                  OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = theme.primary,
+                    unfocusedBorderColor = theme.textMuted.copy(alpha = 0.4f),
+                    focusedTextColor = theme.text,
+                    unfocusedTextColor = theme.text,
+                    cursorColor = theme.primary,
+                  ),
+                modifier = Modifier.weight(1f).testTag("shortcut_label_input"),
+              )
+              Button(
+                onClick = {
+                  if (insertDraft.isNotEmpty()) {
+                    onAddShortcut(labelDraft, insertDraft)
+                    insertDraft = ""
+                    labelDraft = ""
+                  }
+                },
+                enabled = insertDraft.isNotEmpty(),
+                colors = ButtonDefaults.buttonColors(containerColor = theme.primary, contentColor = theme.background),
+                modifier = Modifier.heightIn(min = 52.dp).testTag("shortcut_add_button"),
+              ) {
+                Icon(
+                  imageVector = Icons.Rounded.Add,
+                  contentDescription = null,
+                  modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(stringResource(R.string.shortcuts_add_button))
+              }
+            }
+          }
+        }
+
+        if (availablePresets.isNotEmpty()) {
+          Text(
+            text = stringResource(R.string.shortcuts_presets_section),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = theme.accent,
+          )
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+          ) {
+            availablePresets.forEach { (presetLabel, presetInsert) ->
+              Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = theme.surfaceVariant,
+                border = BorderStroke(1.dp, theme.accent.copy(alpha = 0.45f)),
+                modifier =
+                  Modifier
+                    .heightIn(min = 36.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { onAddShortcut(presetLabel, presetInsert) }
+                    .testTag("shortcut_preset_$presetLabel"),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = null,
+                    tint = theme.accent,
+                    modifier = Modifier.size(14.dp),
+                  )
+                  Text(
+                    text = presetLabel,
+                    fontFamily = CodeFontFamily,
+                    fontSize = 13.sp,
+                    color = theme.text,
+                  )
+                }
+              }
+            }
+          }
+        }
+
+        HorizontalDivider(color = theme.surfaceVariant)
+
+        Text(
+          text = stringResource(R.string.shortcuts_active_section, shortcuts.size),
+          style = MaterialTheme.typography.labelLarge,
+          color = theme.textMuted,
+        )
+
+        LazyColumn(
+          modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
+          verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          itemsIndexed(shortcuts, key = { _, item -> item.id }) { index, shortcut ->
+            val displayLabel =
+              if (shortcut.insertText == "tab" && shortcut.label == "tab") {
+                stringResource(R.string.editor_tab_key)
+              } else {
+                shortcut.label
+              }
+            Surface(
+              shape = RoundedCornerShape(10.dp),
+              color = theme.surfaceVariant.copy(alpha = 0.55f),
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                Surface(
+                  shape = RoundedCornerShape(6.dp),
+                  color = theme.background,
+                  border = BorderStroke(1.dp, theme.primary.copy(alpha = 0.45f)),
+                ) {
+                  Text(
+                    text = displayLabel,
+                    fontFamily = CodeFontFamily,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = theme.primary,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                  )
+                }
+                Text(
+                  text = shortcut.insertText,
+                  fontFamily = CodeFontFamily,
+                  fontSize = 12.sp,
+                  color = theme.textMuted,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis,
+                  modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                  onClick = { onMoveShortcut(shortcut.id, -1) },
+                  enabled = index > 0,
+                  modifier = Modifier.size(40.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.ArrowUpward,
+                    contentDescription = stringResource(R.string.cd_shortcut_move_left),
+                    tint = if (index > 0) theme.text else theme.textMuted.copy(alpha = 0.35f),
+                    modifier = Modifier.size(18.dp),
+                  )
+                }
+                IconButton(
+                  onClick = { onMoveShortcut(shortcut.id, 1) },
+                  enabled = index < shortcuts.lastIndex,
+                  modifier = Modifier.size(40.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.ArrowDownward,
+                    contentDescription = stringResource(R.string.cd_shortcut_move_right),
+                    tint = if (index < shortcuts.lastIndex) theme.text else theme.textMuted.copy(alpha = 0.35f),
+                    modifier = Modifier.size(18.dp),
+                  )
+                }
+                IconButton(
+                  onClick = { onRemoveShortcut(shortcut.id) },
+                  enabled = shortcuts.size > 1,
+                  modifier = Modifier.size(40.dp).testTag("shortcut_remove_${shortcut.id}"),
+                ) {
+                  Icon(
+                    imageVector = Icons.Outlined.DeleteOutline,
+                    contentDescription = stringResource(R.string.cd_shortcut_remove),
+                    tint = if (shortcuts.size > 1) theme.textMuted else theme.textMuted.copy(alpha = 0.35f),
+                    modifier = Modifier.size(18.dp),
+                  )
+                }
+              }
+            }
+          }
+        }
+
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.SpaceBetween,
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          TextButton(
+            onClick = onResetDefaults,
+            modifier = Modifier.testTag("shortcuts_reset_button"),
+          ) {
+            Text(stringResource(R.string.shortcuts_reset_button), color = theme.accent)
+          }
+          Button(
+            onClick = onDismiss,
+            colors = ButtonDefaults.buttonColors(containerColor = theme.primary, contentColor = theme.background),
+            modifier = Modifier.heightIn(min = 44.dp),
+          ) {
+            Text(stringResource(R.string.shortcuts_close_button))
           }
         }
       }
