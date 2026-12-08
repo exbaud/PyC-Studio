@@ -165,6 +165,24 @@ object CodeEditorSmartBehavior {
       }
     }
 
+    val emptyParenIdx = symbol.indexOf("()")
+    if (emptyParenIdx != -1) {
+      val selected = value.text.substring(start, end)
+      val insertion =
+        if (selected.isEmpty()) {
+          symbol
+        } else {
+          buildString {
+            append(symbol, 0, emptyParenIdx + 1)
+            append(selected)
+            append(symbol, emptyParenIdx + 1, symbol.length)
+          }
+        }
+      val updated = value.text.replaceRange(start, end, insertion)
+      val newCursor = if (selected.isEmpty()) start + emptyParenIdx + 1 else start + insertion.length
+      return TextFieldValue(text = updated, selection = TextRange(newCursor))
+    }
+
     val updated = value.text.replaceRange(start, end, symbol)
     return TextFieldValue(text = updated, selection = TextRange(start + symbol.length))
   }

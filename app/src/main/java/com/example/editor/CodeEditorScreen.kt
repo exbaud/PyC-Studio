@@ -34,15 +34,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -77,19 +78,22 @@ import com.example.storage.ProjectFolderEntity
 import com.example.theme.CodeFontFamily
 import com.example.theme.LocalAppTheme
 
-private val symbolKeys =
-  listOf("tab", ";", "{", "}", "[", "]", "(", ")", "\"", "'", "#", "*", "&")
-
 @Composable
 fun CodeEditorScreen(
   uiState: EditorUiState,
   onCodeChange: (androidx.compose.ui.text.input.TextFieldValue) -> Unit,
-  onSymbolClick: (String) -> Unit,
+  onShortcutClick: (EditorShortcut) -> Unit,
   onSuggestionClick: (String) -> Unit,
   onOpenExplorer: () -> Unit,
   onCloseExplorer: () -> Unit,
   onOpenSnippets: () -> Unit,
   onCloseSnippets: () -> Unit,
+  onOpenShortcutsDialog: () -> Unit,
+  onCloseShortcutsDialog: () -> Unit,
+  onAddCustomShortcut: (String, String) -> Unit,
+  onRemoveShortcut: (String) -> Unit,
+  onMoveShortcut: (String, Int) -> Unit,
+  onResetShortcuts: () -> Unit,
   onSelectFile: (CodeFileEntity) -> Unit,
   onCreateFile: (Long?, String, CodeLanguage) -> Unit,
   onCreateFolder: (String) -> Unit,
@@ -151,7 +155,11 @@ fun CodeEditorScreen(
     }
 
     if (activeFile != null) {
-      CodeSymbolBar(onSymbolClick = onSymbolClick)
+      CodeSymbolBar(
+        shortcuts = uiState.shortcuts,
+        onShortcutClick = onShortcutClick,
+        onOpenShortcutsManager = onOpenShortcutsDialog,
+      )
     }
   }
 
@@ -177,6 +185,17 @@ fun CodeEditorScreen(
       initialLanguage = activeFile?.codeLanguage ?: CodeLanguage.PYTHON,
       onSelectSnippet = onInsertSnippet,
       onDismiss = onCloseSnippets,
+    )
+  }
+
+  if (uiState.showShortcutsDialog) {
+    ShortcutsManagerDialog(
+      shortcuts = uiState.shortcuts,
+      onAddShortcut = onAddCustomShortcut,
+      onRemoveShortcut = onRemoveShortcut,
+      onMoveShortcut = onMoveShortcut,
+      onResetDefaults = onResetShortcuts,
+      onDismiss = onCloseShortcutsDialog,
     )
   }
 }
@@ -504,7 +523,9 @@ private fun AutocompleteSuggestionsBar(
 
 @Composable
 private fun CodeSymbolBar(
-  onSymbolClick: (String) -> Unit,
+  shortcuts: List<EditorShortcut>,
+  onShortcutClick: (EditorShortcut) -> Unit,
+  onOpenShortcutsManager: () -> Unit,
 ) {
   val theme = LocalAppTheme.current
   Surface(
@@ -514,40 +535,79 @@ private fun CodeSymbolBar(
     Column {
       HorizontalDivider(color = theme.surfaceVariant)
       Row(
-        modifier =
-          Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        symbolKeys.forEach { symbol ->
-          val label =
-            if (symbol == "tab") stringResource(R.string.editor_tab_key) else symbol
-          Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = theme.surfaceVariant,
-            modifier =
-              Modifier
-                .heightIn(min = 42.dp)
-                .widthIn(min = if (symbol == "tab") 52.dp else 40.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .clickable { onSymbolClick(symbol) }
-                .testTag("symbol_key_$symbol"),
-          ) {
-            Box(
-              modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-              contentAlignment = Alignment.Center,
+        Row(
+          modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          shortcuts.forEach { shortcut ->
+            val isDefaultTab = shortcut.insertText == "tab" && shortcut.label == "tab"
+            val label =
+              if (isDefaultTab) stringResource(R.string.editor_tab_key) else shortcut.label
+            Surface(
+              shape = RoundedCornerShape(8.dp),
+              color = theme.surfaceVariant,
+              modifier =
+                Modifier
+                  .heightIn(min = 42.dp)
+                  .widthIn(min = if (isDefaultTab) 52.dp else 40.dp)
+                  .clip(RoundedCornerShape(8.dp))
+                  .clickable { onShortcutClick(shortcut) }
+                  .testTag("symbol_key_${shortcut.id}"),
             ) {
-              Text(
-                text = label,
-                fontFamily = CodeFontFamily,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = if (symbol == "tab") theme.accent else theme.text,
-              )
+              Box(
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center,
+              ) {
+                Text(
+                  text = label,
+                  fontFamily = CodeFontFamily,
+                  fontSize = 14.sp,
+                  fontWeight = FontWeight.SemiBold,
+                  color =
+                    when {
+                      isDefaultTab -> theme.accent
+                      shortcut.isCustom -> theme.primary
+                      else -> theme.text
+                    },
+                  maxLines = 1,
+                )
+              }
             }
+          }
+        }
+
+        Spacer(modifier = Modifier.width(6.dp))
+        Box(
+          modifier =
+            Modifier
+              .width(1.dp)
+              .height(28.dp)
+              .background(theme.surfaceVariant),
+        )
+        Spacer(modifier = Modifier.width(4.dp))
+
+        Surface(
+          shape = RoundedCornerShape(10.dp),
+          color = theme.primary.copy(alpha = 0.16f),
+          border = BorderStroke(1.dp, theme.primary.copy(alpha = 0.55f)),
+          modifier =
+            Modifier
+              .size(42.dp)
+              .clip(RoundedCornerShape(10.dp))
+              .clickable(onClick = onOpenShortcutsManager)
+              .testTag("symbol_bar_customize_button"),
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = Icons.Rounded.Add,
+              contentDescription = stringResource(R.string.cd_manage_shortcuts),
+              tint = theme.primary,
+              modifier = Modifier.size(20.dp),
+            )
           }
         }
       }

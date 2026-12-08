@@ -52,7 +52,11 @@ class MainActivity : ComponentActivity() {
         )
       val editorViewModel: EditorViewModel =
         viewModel(
-          factory = EditorViewModel.Factory(workspaceRepository = container.workspaceRepository),
+          factory =
+            EditorViewModel.Factory(
+              workspaceRepository = container.workspaceRepository,
+              shortcutsRepository = container.editorShortcutsRepository,
+            ),
         )
       val runnerViewModel: RunnerViewModel =
         viewModel(
@@ -130,12 +134,18 @@ class MainActivity : ComponentActivity() {
               onApplyThemePreview = mainViewModel::onApplyPreview,
               onDismissThemePreview = mainViewModel::onDismissPreview,
               onEditorCodeChange = editorViewModel::onCodeChange,
-              onEditorSymbolClick = editorViewModel::onSymbolClick,
+              onEditorShortcutClick = editorViewModel::onShortcutClick,
               onEditorSuggestionClick = editorViewModel::onSuggestionClick,
               onOpenExplorer = { editorViewModel.setExplorerVisible(true) },
               onCloseExplorer = { editorViewModel.setExplorerVisible(false) },
               onOpenSnippets = { editorViewModel.setSnippetsVisible(true) },
               onCloseSnippets = { editorViewModel.setSnippetsVisible(false) },
+              onOpenShortcutsDialog = { editorViewModel.setShortcutsDialogVisible(true) },
+              onCloseShortcutsDialog = { editorViewModel.setShortcutsDialogVisible(false) },
+              onAddCustomShortcut = editorViewModel::addCustomShortcut,
+              onRemoveShortcut = editorViewModel::removeShortcut,
+              onMoveShortcut = editorViewModel::moveShortcut,
+              onResetShortcuts = editorViewModel::resetShortcuts,
               onSelectFile = editorViewModel::selectFile,
               onCreateFile = editorViewModel::createFile,
               onCreateFolder = editorViewModel::createFolder,

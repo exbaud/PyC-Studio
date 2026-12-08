@@ -349,4 +349,19 @@
     <string name="cd_export_code">Export code file</string>
     <string name="cd_export_note">Export note</string>
     <string name="cd_open_trash">Open trash</string>
+
+    <!-- Custom editor shortcuts -->
+    <string name="shortcuts_dialog_title">Editor Shortcuts</string>
+    <string name="shortcuts_manual_section">Add a shortcut manually</string>
+    <string name="shortcuts_insert_hint">Symbol or text to insert (e.g. :, =, -&gt;, print())</string>
+    <string name="shortcuts_label_hint">Short label (optional)</string>
+    <string name="shortcuts_add_button">Add</string>
+    <string name="shortcuts_presets_section">Quick add</string>
+    <string name="shortcuts_active_section">Active shortcuts (%1$d)</string>
+    <string name="shortcuts_reset_button">Reset</string>
+    <string name="shortcuts_close_button">Close</string>
+    <string name="cd_manage_shortcuts">Customize shortcut bar</string>
+    <string name="cd_shortcut_move_left">Move earlier</string>
+    <string name="cd_shortcut_move_right">Move later</string>
+    <string name="cd_shortcut_remove">Remove shortcut</string>
 </resources>
