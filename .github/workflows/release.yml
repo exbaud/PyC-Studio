@@ -19,25 +19,20 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK and NDK
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
-      - name: Install Android SDK platforms, build-tools, and NDK
+      - name: Install Android SDK platforms and build-tools
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
-          sdkmanager "platforms;android-36.1" || echo "::warning::android-36.1 not found, letting AGP fetch it"
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
 
       - name: Set up Python 3.11 for Chaquopy
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
 
       - name: Prepare release keystore
         env:
@@ -62,6 +57,12 @@ jobs:
             echo "KEYSTORE_GENERATED=true" >> "$GITHUB_ENV"
           fi
 
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Build Release APK
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
@@ -73,24 +74,6 @@ jobs:
             export KEY_PASSWORD="pycstudio-release-2026"
           fi
           ./gradlew assembleRelease --stacktrace
-
-      - name: Compute APK checksum
-        id: checksum
-        run: |
-          APK_PATH=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
-          SHA256=$(sha256sum "$APK_PATH" | cut -d' ' -f1)
-          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
-          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
-          {
-            echo "## Release APK build \u2705"
-            echo ""
-            echo "- APK: `$APK_PATH`"
-            echo "- SHA-256: `$SHA256`"
-            if [ "$KEYSTORE_GENERATED" = "true" ]; then
-              echo ""
-              echo "> \u26a0\ufe0f Aucun secret de signature n'a \u00e9t\u00e9 trouv\u00e9 : un keystore temporaire a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9. T\u00e9l\u00e9chargez l'artifact `pyc-studio-release-keystore` et configurez les secrets `KEYSTORE_BASE64`, `STORE_PASSWORD`, `KEY_PASSWORD` pour garder la m\u00eame signature entre les versions."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Release APK artifact
         uses: actions/upload-artifact@v4
