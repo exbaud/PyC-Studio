@@ -64,16 +64,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Release APK
-        env:
-          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -z "$STORE_PASSWORD" ]; then
-            export STORE_PASSWORD="pycstudio-release-2026"
-            export KEY_PASSWORD="pycstudio-release-2026"
-          fi
-          ./gradlew assembleRelease --stacktrace
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee build-release.log
 
       - name: Upload Release APK artifact
         uses: actions/upload-artifact@v4
@@ -82,10 +75,13 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
-      - name: Upload Release Keystore artifact
-        if: env.KEYSTORE_GENERATED == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: pyc-studio-release-keystore
-          path: my-upload-key.jks
-          if-no-files-found: error
+      - name: Save failure log to ci-logs branch
+        if: failure()
+        run: |
+          tail -n 400 build-release.log > failure-release-log.txt 2>/dev/null || echo "log file missing" > failure-release-log.txt
+          git config user.name "ci-log-bot"
+          git config user.email "ci-log-bot@users.noreply.github.com"
+          git checkout -B ci-logs
+          git add failure-release-log.txt
+          git commit -m "ci: capture release build failure log [skip ci]"
+          git push -f origin ci-logs
