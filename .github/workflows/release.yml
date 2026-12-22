@@ -64,6 +64,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Release APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD || 'pycstudio-release-2026' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'pycstudio-release-2026' }}
         run: |
           set -o pipefail
           ./gradlew assembleRelease --stacktrace 2>&1 | tee build-release.log
